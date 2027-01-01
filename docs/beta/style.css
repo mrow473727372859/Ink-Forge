@@ -212,3 +212,51 @@ header > .history-primary button:disabled{opacity:.65}
 .layer.clipped{margin-left:12px}
 #shadeOptions input[type=range]{width:90px;max-width:25vw}
 #shadeOptions output{min-width:32px}
+
+/* Direct, labelled layer editing */
+#layersToggle{position:relative;border:1px solid var(--line);background:var(--selected);color:var(--selectedText);font-weight:650}
+#dockLayerCount{position:absolute;right:2px;top:1px;min-width:17px;height:17px;padding:0 3px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--primaryText);font-size:10px;font-weight:700}
+.layer-panel-title{gap:8px}
+.layer-panel-title h2{display:flex;align-items:center;gap:6px;font-size:17px}
+#layerCount{font-size:11px;font-weight:600;color:var(--muted)}
+.layer-panel-title #addLayer{font-size:12px;font-weight:650;padding:8px 10px;min-height:38px;white-space:nowrap}
+#layersPanel #layers{min-height:0;max-height:180px;flex:0 1 auto;margin:0 0 12px;overflow:auto;overscroll-behavior:contain}
+#layersPanel .layer{padding:4px;gap:4px;min-height:54px;border:1px solid var(--border)}
+#layersPanel .layer.selected{border:2px solid var(--accent);padding:3px;background:var(--selected)}
+#layersPanel .layer.clipped{margin-left:8px}
+#layersPanel .layer-eye{display:grid;place-items:center;width:31px;min-height:38px;flex-shrink:0;color:var(--text)}
+.layer-eye svg{width:20px;height:20px}
+#layersPanel .layer-select{display:flex;align-items:center;flex:1;min-width:0;gap:7px;text-align:left;padding:4px 1px;color:var(--text)}
+.layer-select .thumbnail{width:36px;height:32px;flex-shrink:0}
+.layer-select .layer-name{display:block;font-weight:650;font-size:13px}
+#layersPanel .layer-edit-btn{background:var(--input);border:1px solid var(--line);color:var(--text);font-size:12px;font-weight:650;padding:8px;min-height:36px;flex-shrink:0}
+#layersPanel .selected .layer-edit-btn{background:var(--accent);color:var(--primaryText);border-color:var(--accent)}
+.layer-editor{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel2);flex-shrink:0;scroll-margin:8px}
+.layer-edit-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:14px}
+.layer-edit-heading>div{min-width:0}
+.layer-edit-heading h3{font-size:12px;margin:0 0 3px;color:var(--muted);font-weight:600}
+.layer-edit-heading strong{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer-edit-heading button{font-size:12px;white-space:nowrap;min-height:36px}
+.layer-editor .layer-options{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px}
+.layer-editor .layer-options input{grid-column:1/-1;width:100%;height:28px}
+.layer-editor .layer-blend-control{display:grid;grid-template-columns:1fr;gap:6px;font-size:13px;margin-bottom:12px}
+.layer-editor .layer-blend-control select{min-height:38px;font-size:14px}
+.layer-editor .clip-check{font-size:13px;min-height:32px;color:var(--text)}
+.layer-editor .clip-check input{width:18px;height:18px}
+.layer-editor .layer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.layer-editor .layer-actions button{font-size:11px;min-height:40px;white-space:normal;padding:6px 4px}
+.layer-editor #deleteLayer:not(:disabled){color:#c23d45}
+:root[data-theme="night"] .layer-editor #deleteLayer:not(:disabled){color:#ff9096}
+.layer-editor .layer-presets{margin:0}
+.layer-editor .layer-presets button{min-height:40px;font-size:11px}
+@media(max-width:700px){
+aside.panel-single:has(#layersPanel.chosen){width:min(420px,calc(100% - 16px))}
+#layersPanel #layers{max-height:160px;flex-shrink:0}
+#layersPanel .layer{min-height:60px}
+#layersPanel .layer-edit-btn{min-height:44px;padding:9px 13px}
+#layersPanel .layer-eye{min-height:44px;width:38px}
+.layer-editor .layer-actions button,.layer-editor .layer-presets button{min-height:44px;font-size:12px}
+.layer-editor .layer-blend-control select{min-height:44px}
+.layer-select .thumbnail{width:44px;height:38px}
+#layersToggle{padding-right:6px!important}
+}
