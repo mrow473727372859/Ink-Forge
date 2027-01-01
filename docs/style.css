@@ -260,3 +260,11 @@ aside.panel-single:has(#layersPanel.chosen){width:min(420px,calc(100% - 16px))}
 .layer-select .thumbnail{width:44px;height:38px}
 #layersToggle{padding-right:6px!important}
 }
+
+/* Collapsible per-layer settings */
+#layerEditor[hidden]{display:none!important}
+.layer-edit-heading-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.layer-edit-heading-actions #closeLayerEditor{font-size:19px;min-width:32px;padding:3px 8px}
+#layersPanel .layer-edit-btn[aria-expanded=true]{background:var(--accent);color:var(--primaryText);border-color:var(--accent)}
+#layersPanel .layer-edit-btn[aria-expanded=false]{background:var(--input);color:var(--text);border-color:var(--line)}
+@media(max-width:700px){.layer-edit-heading-actions #closeLayerEditor{min-width:40px;min-height:44px}}
