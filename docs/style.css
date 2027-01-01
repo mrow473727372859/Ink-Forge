@@ -185,3 +185,13 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--acce
 .colour-alpha-preview{display:block;position:relative;overflow:hidden;width:40px;height:26px;border-radius:5px;border:1px solid var(--border);background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/12px 12px}
 .colour-alpha-preview span{position:absolute;inset:0}
 @media(max-width:700px){.colour-wheel-wrap{width:min(100%,185px)}.colour-control input[type=range]{height:27px}.colour-control{font-size:13px}}
+
+/* Keep history at the top-left, outside the file menu, on every screen. */
+header > .history-primary{display:flex;flex:none;gap:4px;align-items:center}
+header > .history-primary button{display:grid;place-items:center;width:44px;height:42px;min-width:44px;padding:7px;border-radius:9px;color:var(--text);border:1px solid var(--border);background:var(--panel);flex:none}
+header > .history-primary svg{display:block;width:26px;height:26px}
+header > .history-primary button:not(:disabled):hover,header > .history-primary button:not(:disabled):active{background:var(--selected);color:var(--selectedText);border-color:var(--line)}
+header > .history-primary button:disabled{opacity:.38}
+@media(max-width:700px){header > .history-primary{gap:3px}header > .history-primary button{width:44px;min-width:44px;height:42px;padding:6px}header > .history-primary svg{width:27px;height:27px}}
+@media(max-width:350px){header > .history-primary button{width:40px;min-width:40px}}
+@media(max-height:430px) and (orientation:landscape){header > .history-primary button{height:32px;width:40px;min-width:40px;padding:4px}header > .history-primary svg{width:23px;height:23px}}
