@@ -201,3 +201,14 @@ header > .history-primary button:disabled{opacity:.65}
 @media(max-width:700px){header{height:auto;min-height:calc(57px + env(safe-area-inset-top,0px));padding-top:calc(7px + env(safe-area-inset-top,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));flex-wrap:nowrap}.gallery-top,.settings-top{padding-top:calc(12px + env(safe-area-inset-top,0px))}}
 @media(max-height:430px) and (orientation:landscape){header{min-height:calc(43px + env(safe-area-inset-top,0px));height:auto;padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}}
 #updateStatus:empty{display:none}#updateStatus{font-size:13px;color:var(--muted)}
+
+/* Layer blending and shading */
+.layer-blend-control{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:12px;margin:0 0 10px;color:var(--muted)}
+.layer-blend-control select{width:100%;min-width:0;padding:7px;font-size:13px}
+.layer-blend-control .clip-check{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:28px}
+.layer-presets{display:flex;gap:6px;margin:0 0 10px;flex-shrink:0}
+.layer-presets button{flex:1;min-width:0;font-size:11px;padding:8px 4px}
+.layer-mode{display:block;font-size:10px;font-weight:400;color:var(--muted);line-height:1.3;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.layer.clipped{margin-left:12px}
+#shadeOptions input[type=range]{width:90px;max-width:25vw}
+#shadeOptions output{min-width:32px}
