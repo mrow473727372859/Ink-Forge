@@ -268,3 +268,30 @@ aside.panel-single:has(#layersPanel.chosen){width:min(420px,calc(100% - 16px))}
 #layersPanel .layer-edit-btn[aria-expanded=true]{background:var(--accent);color:var(--primaryText);border-color:var(--accent)}
 #layersPanel .layer-edit-btn[aria-expanded=false]{background:var(--input);color:var(--text);border-color:var(--line)}
 @media(max-width:700px){.layer-edit-heading-actions #closeLayerEditor{min-width:40px;min-height:44px}}
+
+/* Mobile layers: a content-sized popover, not a full-height sheet. */
+@media(max-width:700px){
+  #panels.panel-single:has(#layersPanel.chosen){
+    bottom:auto;
+    height:auto;
+    min-height:0;
+    max-height:calc(100% - 16px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  #panels.panel-single:has(#layersPanel.chosen) .panel-top{
+    flex:0 0 auto;
+  }
+  #panels.panel-single #layersPanel.chosen{
+    flex:0 0 auto;
+    min-height:0;
+    border-bottom:0;
+  }
+  #layersPanel:has(#layerEditor[hidden]) #layers{
+    max-height:min(42dvh, 320px);
+    margin-bottom:0;
+  }
+  #layersPanel:has(#layerEditor:not([hidden])) #layers{
+    max-height:min(24dvh, 180px);
+  }
+}
