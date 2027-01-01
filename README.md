@@ -10,3 +10,6 @@ Existing artwork is scoped to the original website. Export .inkforge project bac
 To run locally: `python -m http.server 8000 --directory docs`.
 
 No user data, secrets, or local hosting credentials are committed.
+
+## Beta testing
+The separately installable beta snapshot is in `docs/beta/`, with its own local drawing database, preferences, and offline cache. Main and beta can be updated independently.

@@ -164,3 +164,5 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--acce
 @media(max-width:700px){.mode-switch{max-width:none;margin-bottom:20px}.mode-switch .mode-selected,.mode-switch button{font-size:13px;padding:8px 6px;gap:6px}}
 
 @media(min-width:1200px){#editorAcademyMode{display:inline-flex}}
+
+.logo{overflow:hidden;flex-shrink:0}.logo img{display:block;width:100%;height:100%;object-fit:cover}.gallery-nav{flex-wrap:wrap}
