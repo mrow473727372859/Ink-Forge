@@ -306,3 +306,24 @@ aside.panel-single:has(#layersPanel.chosen){width:min(420px,calc(100% - 16px))}
 .layer-type-menu button strong{font-size:12px;font-weight:650}
 .layer-type-menu button small{color:var(--muted);font-size:10px;margin-top:3px}
 @media(max-width:700px){.layer-import-image{min-height:44px}.layer-type-menu button{min-height:52px}.layer-type-menu button strong{font-size:13px}.layer-type-menu button small{font-size:11px}}
+
+/* iOS portrait: keep interactive chrome below the system status-bar blur. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width:700px) and (orientation:portrait) {
+    :root { --ios-toolbar-clearance: min(36px, env(safe-area-inset-top, 0px)); }
+    body > header, body.focus-mode > header {
+      height:auto;
+      min-height:calc(57px + env(safe-area-inset-top, 0px) + var(--ios-toolbar-clearance));
+      padding-top:calc(7px + env(safe-area-inset-top, 0px) + var(--ios-toolbar-clearance));
+      background:var(--chrome);
+    }
+    body.focus-mode > header { min-height:calc(49px + env(safe-area-inset-top, 0px) + var(--ios-toolbar-clearance)); }
+    .gallery-top, .settings-top {
+      padding-top:calc(12px + env(safe-area-inset-top, 0px) + var(--ios-toolbar-clearance));
+      background:var(--chrome);
+    }
+  }
+}
+@media (max-width:700px) {
+  body > header .file-actions { top:calc(100% + 4px); max-height:min(60dvh, 420px); }
+}
